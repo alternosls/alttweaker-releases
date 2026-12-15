@@ -1,0 +1,41 @@
+name: "Сообщить об ошибке / Bug report"
+description: "Проблема в работе AltTweaker, сбой твика, отката или обновления"
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Перед отправкой вы можете нажать **«Собрать диагностический архив (ZIP)»** в окне *О программе* или *Настройки → Данные* AltTweaker — архив автоматически очищает IP/MAC, имя пользователя, пути профиля и не включает файл лицензии.
+  - type: input
+    id: version
+    attributes:
+      label: "Версия AltTweaker / App version"
+      placeholder: "1.3.26"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: "Версия и сборка Windows / Windows build"
+      placeholder: "Windows 11 24H2 (26100)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Что произошло и как воспроизвести / Description & Steps"
+      description: "Укажите ID твика/ремонта (если применимо) и шаги воспроизведения."
+      placeholder: |
+        1. Открыл(а) раздел ...
+        2. Нажал(а) ...
+        3. Ожидалось ..., фактически произошло ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Диагностический архив или фрагмент журнала / Diagnostics"
+      description: "Прикрепите AltTweaker-Diagnostics-*.zip (перетащите сюда) или вставьте фрагмент changes-YYYYMM.jsonl."
+    validations:
+      required: false

@@ -1,0 +1,26 @@
+name: "Предложить твик или улучшение / Tweak or feature request"
+description: "Предложить новый проверяемый твик, ремонт или улучшение интерфейса"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: "Краткое название / Summary"
+      placeholder: "Например: добавить настройку ..."
+    validations:
+      required: true
+  - type: textarea
+    id: technical
+    attributes:
+      label: "Техническая суть (реестр / служба / API / команда) и откат"
+      description: "Укажите точный ключ реестра, службу или API Windows и способ безопасного отката к исходному состоянию."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Обоснование и совместимость (Windows 10/11, античиты)"
+      description: "Какую реальную проблему решает настройка и есть ли побочные эффекты."
+    validations:
+      required: false

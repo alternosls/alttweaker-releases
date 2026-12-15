@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none';" />
+  <title>AltTweaker — Публичный каталог твиков и исправлений Windows</title>
+  <meta name="description" content="Прозрачный каталог всех твиков, ключей реестра, служб и шагов исправления AltTweaker для Windows 10/11 с проверкой SHA-256/Ed25519, снимками состояния v2 и журналом Было → Стало." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="AltTweaker Home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <strong>AltTweaker</strong>
+          <span class="version-pill" id="app-version">v1.3.26</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+        <a href="#trust" data-i18n="nav.trust">Прозрачность и откат</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="https://github.com/alternosls/alttweaker-releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="nav.releases">Релизы</a>
+      </nav>
+      <div class="topbar-controls">
+        <button id="lang-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Switch language">EN</button>
+        <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle theme">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow" data-i18n="hero.eyebrow">Windows 10 / 11 x64 · Без телеметрии · Подпись Ed25519</div>
+          <h1 data-i18n="hero.title">Системная настройка Windows с полным откатом и проверкой каждого изменения</h1>
+          <p class="lead" data-i18n="hero.lead">
+            Изучите каждый твик до запуска: точные ключи реестра, службы, задачи планировщика, границы Free/Full,
+            HMAC-снимки состояния v2 и журнал изменений «Было → Стало» в формате JSONL.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/alternosls/alttweaker-releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="hero.download">
+              Скачать последний релиз (GitHub)
+            </a>
+            <a class="btn btn-secondary" href="#catalog" data-i18n="hero.browse">Открыть каталог твиков</a>
+            <a class="btn btn-ghost" href="https://t.me/AltTweaker" target="_blank" rel="noopener noreferrer">Telegram @AltTweaker</a>
+          </div>
+          <div class="verify-box">
+            <code id="verify-cmd">Get-FileHash .\AltTweaker.exe -Algorithm SHA256</code>
+            <button id="copy-verify" class="btn btn-ghost btn-xs" type="button" data-i18n="hero.copy">Копировать</button>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Catalog statistics">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-tweaks">—</span>
+            <span class="stat-label" data-i18n="stats.tweaks">Проверенных твиков</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-free">—</span>
+            <span class="stat-label" data-i18n="stats.free">Доступно в Free</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-repairs">—</span>
+            <span class="stat-label" data-i18n="stats.repairs">Карточек исправлений</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-steps">—</span>
+            <span class="stat-label" data-i18n="stats.steps">Шагов восстановления</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="catalog.title">Публичный каталог действий</h2>
+            <p class="muted" data-i18n="catalog.subtitle">
+              Автоматически сгенерировано из сборки AltTweaker. Поиск работает по ID, описанию и путям реестра/служб.
+            </p>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="Catalog sections">
+            <button id="tab-tweaks" class="tab-btn active" type="button" role="tab" aria-selected="true" data-i18n="catalog.tabTweaks">Твики</button>
+            <button id="tab-repairs" class="tab-btn" type="button" role="tab" aria-selected="false" data-i18n="catalog.tabRepairs">Исправления</button>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <label class="search-wrap" for="search-input">
+            <span class="sr-only" data-i18n="catalog.searchLabel">Поиск</span>
+            <input id="search-input" type="search" placeholder="Поиск по названию, ID, ключу реестра или службе…" autocomplete="off" />
+          </label>
+          <select id="category-filter" aria-label="Category"></select>
+          <select id="risk-filter" aria-label="Risk">
+            <option value="all" data-i18n="filter.allRisks">Все уровни риска</option>
+            <option value="Safe">Safe</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Dangerous">Dangerous</option>
+          </select>
+          <select id="tier-filter" aria-label="Edition">
+            <option value="all" data-i18n="filter.allTiers">Free + Full</option>
+            <option value="Free">Free</option>
+            <option value="Full">Full</option>
+          </select>
+        </div>
+
+        <div class="results-meta">
+          <span id="results-count" class="muted"></span>
+          <button id="reset-filters" class="btn btn-ghost btn-xs" type="button" data-i18n="filter.reset">Сбросить фильтры</button>
+        </div>
+
+        <div id="catalog-error" class="alert hidden" role="alert"></div>
+        <div id="catalog-list" class="catalog-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="trust" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="trust.title">Архитектура прозрачности и отката</h2>
+        <div class="cards-grid">
+          <article class="info-card">
+            <h3 data-i18n="trust.snapTitle">Снимки состояния v2 и 3-сторонний откат</h3>
+            <p data-i18n="trust.snapBody">
+              При первом изменении ресурса сохраняется базовый снимок (baseline) в защищённой папке ProgramData с подписью HMAC-SHA256.
+              Поддерживаются 8 типов ресурсов (реестр, службы, задачи планировщика, питание, BCD, сеть, AppX, митигации),
+              портативный экспорт .altsnap.json и аварийно-устойчивый откат с обнаружением внешних конфликтов.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="trust.logTitle">Журнал «Было → Стало» (JSONL)</h3>
+            <p data-i18n="trust.logBody">
+              Каждое применение, откат, восстановление снимка и ремонт записываются в %APPDATA%\AltTweaker\logs\changes-YYYYMM.jsonl
+              со схемой v1, точными значениями до и после, временем выполнения и автоматическим скрытием IP/MAC.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="trust.updateTitle">Криптографическая проверка обновлений</h3>
+            <p data-i18n="trust.updateBody">
+              Манифест version.json подписан ключом Ed25519 (version.json.sig). Встроенный обновлятор проверяет подпись
+              и SHA-256 собранного EXE перед установкой, не доверяя неподписанным ответам сети.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="trust.privacyTitle">Нулевая телеметрия и очищенный ZIP</h3>
+            <p data-i18n="trust.privacyBody">
+              Приложение не собирает аналитику и не отправляет данные о системе. Для обращения в поддержку встроена кнопка
+              сбора диагностического ZIP-архива, который вырезает имя пользователя, пути профиля, IP/MAC, JWT и ключи лицензии.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 data-i18n="faq.title">Частые вопросы</h2>
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="faq.q1">Почему SmartScreen или антивирус может показать предупреждение?</summary>
+            <p data-i18n="faq.a1">
+              AltTweaker распространяется как защищённый закрытый бинарник без коммерческого EV/OV-сертификата Authenticode.
+              Всегда сверяйте SHA-256 файла с официальным GitHub Release и подписанным version.json в репозитории alternosls/alttweaker-releases.
+            </p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">Совместим ли AltTweaker с FACEIT AC, Riot Vanguard и Easy Anti-Cheat?</summary>
+            <p data-i18n="faq.a2">
+              Твики Safe и Moderate не внедряются в игры. Для Vanguard и FACEIT на Windows 11 не отключайте системную защиту
+              категории Dangerous (VBS/HVCI, DEP, ASLR, брандмауэр), так как античиты требуют включённую изоляцию ядра.
+            </p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">Как обновиться с версии 1.3.21?</summary>
+            <p data-i18n="faq.a3">
+              В 1.3.21 была ошибка WPF при установке обновления (исправлена в 1.3.22+). Закройте приложение, скачайте свежий
+              AltTweaker.exe из GitHub Releases и замените старый файл — настройки, лицензия и бэкапы сохранятся автоматически.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AltTweaker · Windows 10/11 x64</span>
+      <div class="footer-links">
+        <a href="https://github.com/alternosls/alttweaker-releases/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        <a href="https://github.com/alternosls/alttweaker-releases/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://t.me/AltTweaker" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

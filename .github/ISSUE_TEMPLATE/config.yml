@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Telegram-канал и поддержка @AltTweaker"
+    url: https://t.me/AltTweaker
+    about: "Новости релизов, быстрые вопросы и поддержка пользователей"
+  - name: "Скачать последний релиз (Releases)"
+    url: https://github.com/alternosls/alttweaker-releases/releases/latest
+    about: "Актуальный AltTweaker.exe, контрольные суммы SHA-256 и список изменений"
