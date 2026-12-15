@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: "Версия AltTweaker / App version"
-      placeholder: "1.3.26"
+      placeholder: "1.3.27"
     validations:
       required: true
   - type: input

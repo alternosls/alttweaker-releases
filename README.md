@@ -21,7 +21,7 @@
 ## Проверка подлинности
 
 ```powershell
-Get-FileHash .\AltTweaker-1.3.26.exe -Algorithm SHA256
+Get-FileHash .\AltTweaker-1.3.27.exe -Algorithm SHA256
 ```
 
 Все официальные обновления подписаны ключом Ed25519 (`version.json` + `version.json.sig` в корне ветки `main`). Встроенный обновлятор AltTweaker проверяет криптографическую подпись манифеста и SHA-256 собранного файла перед установкой.
