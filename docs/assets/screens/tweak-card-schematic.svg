@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Structured tweak card schematic">
+  <rect width="640" height="360" rx="14" fill="#11161f" stroke="#273244" stroke-width="2"/>
+  <rect x="24" y="24" width="592" height="312" rx="12" fill="#161c26" stroke="#273244"/>
+  <text x="46" y="60" fill="#edf2f7" font-family="system-ui,sans-serif" font-size="17" font-weight="700">Tweak Title</text>
+  <rect x="518" y="42" width="70" height="26" rx="13" fill="#3b82f6"/>
+  <circle cx="574" cy="55" r="9" fill="#fff"/>
+  <text x="46" y="88" fill="#9aa7bc" font-family="system-ui,sans-serif" font-size="12">What it does: Plain-language summary without jargon</text>
+  <rect x="46" y="108" width="266" height="96" rx="10" fill="#11161f" stroke="#22c55e" stroke-opacity="0.6"/>
+  <text x="64" y="134" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13" font-weight="700">+ Benefit</text>
+  <rect x="64" y="148" width="210" height="8" rx="4" fill="#9aa7bc" opacity="0.5"/>
+  <rect x="64" y="164" width="170" height="8" rx="4" fill="#9aa7bc" opacity="0.35"/>
+  <rect x="328" y="108" width="266" height="96" rx="10" fill="#11161f" stroke="#f59e0b" stroke-opacity="0.6"/>
+  <text x="346" y="134" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="13" font-weight="700">- Trade-off / Risk</text>
+  <rect x="346" y="148" width="210" height="8" rx="4" fill="#9aa7bc" opacity="0.5"/>
+  <rect x="346" y="164" width="160" height="8" rx="4" fill="#9aa7bc" opacity="0.35"/>
+  <text x="46" y="236" fill="#9aa7bc" font-family="system-ui,sans-serif" font-size="12">Who should use it: Honest guidance for desktop / laptop</text>
+  <rect x="46" y="258" width="548" height="44" rx="8" fill="#11161f" stroke="#273244"/>
+  <text x="64" y="285" fill="#9aa7bc" font-family="monospace" font-size="12">&gt; Technical details (collapsible)</text>
+</svg>

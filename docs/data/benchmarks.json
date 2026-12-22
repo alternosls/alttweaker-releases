@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "pending_hardware_runs",
+  "generatedUtc": "2026-12-22T00:00:00.000Z",
+  "methodology": {
+    "tool": "PresentMon / CapFrameX",
+    "rigClasses": ["budget", "midrange", "highend"],
+    "metrics": ["avgFps", "onePercentLowFps", "pointOnePercentLowFps", "frameTimeP99Ms", "stuttersPerMin"],
+    "negativeDeltasPublished": true
+  },
+  "runs": []
+}
