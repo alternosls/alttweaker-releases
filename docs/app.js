@@ -506,6 +506,9 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       data = await resp.json();
       $("app-version").textContent = `v${data.version}`;
+      if (/^\d+\.\d+\.\d+$/.test(data.version)) {
+        $("verify-cmd").textContent = `Get-FileHash .\\AltTweaker-${data.version}.exe -Algorithm SHA256`;
+      }
       $("stat-tweaks").textContent = String(data.stats.tweaks);
       $("stat-free").textContent = String(data.stats.freeTweaks);
       $("stat-repairs").textContent = String(data.stats.repairCards);
