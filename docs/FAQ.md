@@ -8,7 +8,7 @@
 ### Как самостоятельно проверить, что скачанный `AltTweaker.exe` подлинный?
 1. **Сверьте SHA-256** файла с хешем из официального [GitHub Release](https://github.com/alternosls/alttweaker-releases/releases) и подписанного манифеста [`version.json`](https://raw.githubusercontent.com/alternosls/alttweaker-releases/main/version.json):
    ```powershell
-   Get-FileHash .\AltTweaker-1.3.29.exe -Algorithm SHA256
+   Get-FileHash .\AltTweaker-1.3.30.exe -Algorithm SHA256
    ```
    Если вы переименовали файл, укажите в команде его текущее имя.
 2. **Проверьте Ed25519-подпись** `version.json.sig`: встроенный обновлятор AltTweaker проверяет криптографическую подпись Ed25519 поверх исходных байтов `version.json` и отклоняет любой неподписанный или изменённый манифест.

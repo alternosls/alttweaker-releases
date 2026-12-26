@@ -1,5 +1,5 @@
 {
-  "version": "1.3.29",
+  "version": "1.3.30",
   "stats": {
     "tweaks": 242,
     "freeTweaks": 163,
@@ -843,18 +843,18 @@
       "nameEn": "Disable activity history",
       "descRu": "Windows перестаёт вести историю активности",
       "descEn": "Windows stops keeping activity history",
-      "fullRu": "EnableActivityFeed = 0 в HKCU\\Software\\Policies\\Microsoft\\Windows\\System отключает журнал действий (хронология приложений и файлов на этом устройстве).",
+      "fullRu": "EnableActivityFeed = 0 в HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System отключает журнал действий (хронология приложений и файлов на этом устройстве).",
       "fullEn": "In plain words: Windows stops keeping the activity history — the timeline of apps, files and websites you have used.\nTechnical details: EnableActivityFeed = 0 in HKCU\\Software\\Policies\\Microsoft\\Windows\\System — a per-user policy.\nBenefit: Your activity is no longer recorded on the device or sent to the Microsoft cloud for the timeline and cross-device sync.\nRisks and side effects: The Timeline (Win+Tab) view becomes empty.\nWho should use it: Everyone who values privacy; the feature is rarely used anyway.",
       "warningRu": "",
       "warningEn": "",
       "flags": [],
       "pathsRedacted": false,
       "paths": [
-        "HKCU\\Software\\Policies\\Microsoft\\Windows\\System → EnableActivityFeed"
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System → EnableActivityFeed"
       ],
       "rollbackDefaults": [
         {
-          "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\System",
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
           "valueName": "EnableActivityFeed",
           "fallback": "<delete value>"
         }
@@ -869,24 +869,24 @@
       "nameEn": "Disable Timeline sync",
       "descRu": "Активность не публикуется в облако Microsoft",
       "descEn": "Activity is not published to the Microsoft cloud",
-      "fullRu": "PublishUserActivities = 0 и UploadUserActivities = 0 в HKCU\\Software\\Policies\\Microsoft\\Windows\\System запрещают выгрузку истории активности в облако и между устройствами.",
+      "fullRu": "PublishUserActivities = 0 и UploadUserActivities = 0 в HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System запрещают выгрузку истории активности в облако и между устройствами.",
       "fullEn": "In plain words: Your activity history stops being uploaded to the Microsoft cloud and synced between devices.\nTechnical details: PublishUserActivities = 0 and UploadUserActivities = 0 in HKCU\\Software\\Policies\\Microsoft\\Windows\\System.\nBenefit: Data about your apps and files never leaves the device.\nRisks and side effects: The Timeline on other devices stays empty.\nWho should use it: Everyone who values privacy — most people do not use Timeline anyway.",
       "warningRu": "",
       "warningEn": "",
       "flags": [],
       "pathsRedacted": false,
       "paths": [
-        "HKCU\\Software\\Policies\\Microsoft\\Windows\\System → PublishUserActivities",
-        "HKCU\\Software\\Policies\\Microsoft\\Windows\\System → UploadUserActivities"
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System → PublishUserActivities",
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System → UploadUserActivities"
       ],
       "rollbackDefaults": [
         {
-          "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\System",
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
           "valueName": "PublishUserActivities",
           "fallback": "<delete value>"
         },
         {
-          "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\System",
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
           "valueName": "UploadUserActivities",
           "fallback": "<delete value>"
         }
@@ -2342,18 +2342,18 @@
       "nameEn": "Block writing to removable media",
       "descRu": "На флешки нельзя ничего записать (только чтение)",
       "descEn": "Nothing can be written to USB drives (read-only)",
-      "fullRu": "Deny_Write = 1 в политиках RemovableStorageDevices — запись на съёмные носители запрещена (защита от утечки и шифровальщиков).",
+      "fullRu": "Deny_Write = 1 в политиках RemovableStorageDevices\\{53f5630d-b6bf-11d0-94f2-00a0c91efb8b} — запись на съёмные носители запрещена (защита от утечки и шифровальщиков).",
       "fullEn": "In plain words: Nothing can be written to USB drives anymore — they become read-only.\nTechnical details: Deny_Write_RemovableMedia = 1 in the HKLM/HKCU ...\\RemovableStorageDevices policies.\nBenefit: Protection against data leaks and ransomware via USB drives.\nRisks and side effects: Copying files to a flash drive is blocked; reading still works.\nWho should use it: Work PCs with sensitive data; home PCs — only if you deliberately need such protection.",
       "warningRu": "Скопировать файлы НА флешку будет нельзя до отката.",
       "warningEn": "Copying files TO a flash drive will be blocked until the tweak is reverted.",
       "flags": [],
       "pathsRedacted": false,
       "paths": [
-        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\RemovableStorageDevices → Deny_Write"
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\RemovableStorageDevices\\{53f5630d-b6bf-11d0-94f2-00a0c91efb8b} → Deny_Write"
       ],
       "rollbackDefaults": [
         {
-          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\RemovableStorageDevices",
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\RemovableStorageDevices\\{53f5630d-b6bf-11d0-94f2-00a0c91efb8b}",
           "valueName": "Deny_Write",
           "fallback": "<delete value>"
         }
@@ -4332,20 +4332,20 @@
       "nameEn": "Defer feature updates by 365 days",
       "descRu": "Большие релизы Windows не придут год",
       "descEn": "Major Windows releases are held back for a year",
-      "fullRu": "DeferFeatureUpdatesPeriodsInDays = 365 в политике WindowsUpdate — обновления компонентов (версии) откладываются на максимум: система остаётся на текущем релизе.",
+      "fullRu": "DeferFeatureUpdatesPeriodInDays = 365 в политике WindowsUpdate — обновления компонентов (версии) откладываются на максимум: система остаётся на текущем релизе.",
       "fullEn": "In plain words: major new Windows versions are held back for a full year — the system stays on its current release.\nTechnical details: DeferFeatureUpdates = 1 and DeferFeatureUpdatesPeriodsInDays = 365 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate.\nBenefit: a year without relearning the interface or hitting fresh release bugs; security patches keep arriving.\nRisks and side effects: the deferred release accumulates update deltas — do not stretch past the deferral, or the piled-up versions arrive at once.\nWho should use it: anyone who values stability over novelty.",
       "warningRu": "ГОД без новых версий Windows. Патчи безопасности продолжат приходить, но отложенный релиз накапливает дельты — верните срок до истечения.",
       "warningEn": "A YEAR without new Windows versions. Security patches keep arriving, but a postponed release accumulates deltas — return the deadline before it expires.",
       "flags": [],
       "pathsRedacted": false,
       "paths": [
-        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → DeferFeatureUpdatesPeriodsInDays",
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → DeferFeatureUpdatesPeriodInDays",
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → DeferFeatureUpdates"
       ],
       "rollbackDefaults": [
         {
           "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
-          "valueName": "DeferFeatureUpdatesPeriodsInDays",
+          "valueName": "DeferFeatureUpdatesPeriodInDays",
           "fallback": "<delete value>"
         },
         {
@@ -4364,20 +4364,20 @@
       "nameEn": "Defer quality updates by 14 days",
       "descRu": "Ежемесячные патчи приходят с двухнедельной выдержкой",
       "descEn": "Monthly patches arrive with a two-week delay",
-      "fullRu": "DeferQualityUpdatesPeriodsInDays = 14 — накопительные обновления задерживаются на 2 недели: свежие регрессии Microsoft успевает чинить до их прихода.",
+      "fullRu": "DeferQualityUpdatesPeriodInDays = 14 — накопительные обновления задерживаются на 2 недели: свежие регрессии Microsoft успевает чинить до их прихода.",
       "fullEn": "In plain words: monthly Windows patches arrive with a two-week delay, giving Microsoft time to pull the most problematic ones.\nTechnical details: DeferQualityUpdates = 1 and DeferQualityUpdatesPeriodsInDays = 14 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate.\nBenefit: fresh patch regressions are usually fixed before they reach you.\nRisks and side effects: vulnerabilities closed by the patch stay unpatched for two weeks — that is a risk window.\nWho should use it: users who value stability; on security-critical PCs it is better not to delay.",
       "warningRu": "",
       "warningEn": "",
       "flags": [],
       "pathsRedacted": false,
       "paths": [
-        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → DeferQualityUpdatesPeriodsInDays",
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → DeferQualityUpdatesPeriodInDays",
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → DeferQualityUpdates"
       ],
       "rollbackDefaults": [
         {
           "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
-          "valueName": "DeferQualityUpdatesPeriodsInDays",
+          "valueName": "DeferQualityUpdatesPeriodInDays",
           "fallback": "<delete value>"
         },
         {
@@ -4512,16 +4512,22 @@
       "nameEn": "Disable update notifications",
       "descRu": "Всплывающие «Перезагрузите ПК» исчезают",
       "descEn": "The \"Restart your PC\" pop-ups disappear",
-      "fullRu": "UpdateNotificationLevel = 2 в политике WindowsUpdate — уведомления о перезагрузке не показываются.",
+      "fullRu": "SetUpdateNotificationLevel = 1 и UpdateNotificationLevel = 2 в политике WindowsUpdate — уведомления о перезагрузке не показываются.",
       "fullEn": "In plain words: the pop-up reminders \"Restart your PC to finish installing updates\" no longer appear.\nTechnical details: UpdateNotificationLevel = 2 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate.\nBenefit: no intrusive restart banners during gaming or work.\nRisks and side effects: you can miss an important update and keep running without the installed patch.\nWho should use it: anyone annoyed by pop-up update reminders.",
       "warningRu": "",
       "warningEn": "",
       "flags": [],
       "pathsRedacted": false,
       "paths": [
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → SetUpdateNotificationLevel",
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate → UpdateNotificationLevel"
       ],
       "rollbackDefaults": [
+        {
+          "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "valueName": "SetUpdateNotificationLevel",
+          "fallback": "<delete value>"
+        },
         {
           "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
           "valueName": "UpdateNotificationLevel",
